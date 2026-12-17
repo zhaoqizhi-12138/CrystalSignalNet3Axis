@@ -1,0 +1,166 @@
+{
+  "feature_strength": {
+    "signal": 0.051676154136657715,
+    "atom": 0.1796514391899109,
+    "global": 0.026847485452890396
+  },
+  "module_contribution": {
+    "signal": 19.484079360961914,
+    "atom": 70.65769958496094,
+    "global": 9.858223915100098
+  },
+  "fusion_weight_importance": {
+    "signal": 0.09642598032951355,
+    "atom": 0.13056230545043945,
+    "global": 0.07205263525247574
+  },
+  "feature_correlation": {
+    "signal": 0.10293583053261957,
+    "atom": 0.30297967778389817,
+    "global": 0.07301602407926579
+  },
+  "table_3_2": {
+    "columns": [
+      "Module",
+      "Contribution(%)",
+      "Correlation with Target",
+      "MAE after removal (eV/atom)",
+      "\u0394MAE(%)"
+    ],
+    "baseline_module": "Full",
+    "baseline_mae": 0.07872270047664642,
+    "rows": [
+      [
+        "w/o Signal",
+        "87.7/12.3",
+        "0.3030/0.0730",
+        "0.1093",
+        "+38.8"
+      ],
+      [
+        "Signal only",
+        "100.0",
+        "0.1029",
+        "1.0169",
+        "+1191.7"
+      ],
+      [
+        "w/o Atom",
+        "67.4/32.6",
+        "0.1029/0.0730",
+        "0.9804",
+        "+1145.4"
+      ],
+      [
+        "Atom only",
+        "100.0",
+        "0.3030",
+        "0.1969",
+        "+150.1"
+      ],
+      [
+        "w/o Global",
+        "21.7/78.3",
+        "0.1029/0.3030",
+        "0.1485",
+        "+88.6"
+      ],
+      [
+        "Global only",
+        "100.0",
+        "0.0730",
+        "1.1383",
+        "+1345.9"
+      ]
+    ]
+  },
+  "table_s2": {
+    "columns": [
+      "Module",
+      "Contribution(%)",
+      "Correlation with Target",
+      "MAE after removal (eV/atom)",
+      "\u0394MAE(%)"
+    ],
+    "baseline_module": "Full",
+    "baseline_mae": 0.07872270047664642,
+    "rows": [
+      [
+        "w/o X-axis",
+        "59.9/40.1",
+        "0.1638/0.1425",
+        "0.0893",
+        "+13.4"
+      ],
+      [
+        "w/o Y-axis",
+        "49.7/50.3",
+        "0.1129/0.1425",
+        "0.1141",
+        "+44.9"
+      ],
+      [
+        "w/o Z-axis",
+        "40.2/59.8",
+        "0.1129/0.1638",
+        "0.0909",
+        "+15.5"
+      ]
+    ]
+  },
+  "definitions": {
+    "Contribution(%)": "per-variant L1-magnitude share of each ACTIVE branch within that variant fused representation, renormalized over active branches (computed after masking). In w/o rows the removed branch = 0% and is omitted, so only the SURVIVING branches are listed (their shares sum to 100%); in a sole-active (only) row the single branch = 100%.",
+    "Correlation": "mean |Pearson r| between a branch own (unmasked) encoding and the formation-energy target, computed per variant from the branch encoding prior to masking; identical across variants because the three branch encoders are independent, so never N/A"
+  },
+  "hierarchical_ablation": {
+    "full": 0.07872270047664642,
+    "branch_removal": {
+      "w/o Signal": {
+        "mae": 0.10926299542188644,
+        "delta_pct": 38.79477553529809
+      },
+      "w/o Atom": {
+        "mae": 0.9804477095603943,
+        "delta_pct": 1145.4447111494228
+      },
+      "w/o Global": {
+        "mae": 0.14845217764377594,
+        "delta_pct": 88.57607366736002
+      }
+    },
+    "signal_axis_removal": {
+      "w/o X-axis": {
+        "mae": 0.08926446735858917,
+        "delta_pct": 13.39101278044956
+      },
+      "w/o Y-axis": {
+        "mae": 0.1140517145395279,
+        "delta_pct": 44.87779744466723
+      },
+      "w/o Z-axis": {
+        "mae": 0.09093035757541656,
+        "delta_pct": 15.507162514567979
+      }
+    },
+    "single_branch_isolation": {
+      "Signal only": {
+        "mae": 1.0169003009796143,
+        "delta_pct": 1191.749768265742
+      },
+      "Atom only": {
+        "mae": 0.19686265289783478,
+        "delta_pct": 150.07101091029685
+      },
+      "Global only": {
+        "mae": 1.138261079788208,
+        "delta_pct": 1345.9121357579447
+      }
+    }
+  },
+  "overall_importance_score": {
+    "signal": 0.2168711379441373,
+    "atom": 0.9999999295240725,
+    "global": 0.0
+  },
+  "most_important_module": "Atom"
+}

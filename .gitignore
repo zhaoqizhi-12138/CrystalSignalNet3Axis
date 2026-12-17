@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+cache/
+data/*.lmdb
+data/*.gz
+matbench_*.json.gz
+*.pdf
+*.png
+.ipynb_checkpoints/
